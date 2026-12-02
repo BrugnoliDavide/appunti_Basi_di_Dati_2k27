@@ -7,7 +7,7 @@ fonte: 3__Organizzazione_fisica.pdf (Prof. Alessandro Pellegrini)
 
 > [!info] Fonte
 > Slides *"Organizzazione fisica"* — Prof. Alessandro Pellegrini (a.pellegrini@ing.uniroma2.it).
-> Collegamenti: [[Buffer Manager]] · [[SQL - Definizione dei dati (DDL)#6. Livelli di progettazione e indici]] · [[00 Indice|Indice]]
+> Collegamenti: [[Buffer Manager]] · [[Gestione delle transazioni - Affidabilità]] (recovery manager) · [[SQL - Definizione dei dati (DDL)#6. Livelli di progettazione e indici]] · [[00 Indice|Indice]]
 
 ---
 

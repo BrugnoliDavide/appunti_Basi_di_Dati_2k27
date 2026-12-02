@@ -33,7 +33,7 @@ flowchart LR
 
 ## 5. Organizzazione fisica (Prof. Pellegrini)
 - [[Organizzazione fisica dei dati]] — architettura DBMS, memoria, pagine e record, heap/ordinati/hash file, modello di costo, indici, B⁺-tree
-- [[Buffer Manager]] — buffer pool, fix/unfix/use/force/flush, politiche di rimpiazzo (LRU, clock, MRU), steal/force
+- [[Buffer Manager]] — buffer pool, fix/unfix/use/force/flush, politiche di rimpiazzo (LRU, clock, MRU), steal/force; visione de Nitto Personè: percorso di un'interrogazione (gestore interrogazioni → metodi d'accesso → buffer → memoria secondaria), primitive fix/unfix/setDirty/force
 
 ## 6. Progetto
 - [[Esercitazione finale - Report di progetto (esempio voli)]] — esempio completo di report: analisi dei requisiti, E-R, progettazione logica (volumi, operazioni, costi), progettazione fisica (tabelle, indici, trigger, stored procedure)
@@ -44,6 +44,9 @@ flowchart LR
 
 ## 8. Normalizzazione
 - [[Normalizzazione]] — forme normali, anomalie (inserimento, cancellazione, aggiornamento), dipendenze funzionali (banali e non), forma normale di Boyce e Codd, decomposizione senza perdita, conservazione delle dipendenze, normalizzazione e progettazione E-R
+
+## 9. Transazioni e affidabilità
+- [[Gestione delle transazioni - Affidabilità]] — transazioni in SQL, proprietà ACID, gestore dell'affidabilità, memoria stabile, log (dump, checkpoint), WAL e commit-precedenza, modalità immediata/differita/mista, guasti e modello fail-stop, ripresa a caldo (con esempio) e a freddo
 
 ---
 
