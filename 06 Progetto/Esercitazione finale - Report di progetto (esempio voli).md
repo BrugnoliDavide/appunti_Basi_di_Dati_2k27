@@ -7,6 +7,7 @@ fonte: esercitazione_finale_report.pdf — Progetto A.A. 2025/2026 (modello di r
 
 > [!info] Fonte e scopo
 > Documento *"Basi di Dati e Conoscenza — Progetto A.A. 2025/2026"*: esempio completo di **report di progetto** (struttura da seguire per il proprio progetto).
+> Spiegazione passo passo di ogni sezione: [[Guida al progetto - passo passo]].
 > Mette in pratica: [[Modello Entity-Relationship]] · [[Modello ER esteso]] · [[Modello relazionale]] · [[SQL - Definizione dei dati (DDL)]] · [[SQL - Interrogazioni e aggiornamenti (DML)]] · [[Organizzazione fisica dei dati]] · [[00 Indice|Indice]]
 
 ## Struttura del report (indice)
