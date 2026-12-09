@@ -25,6 +25,7 @@ flowchart LR
 ## 3. SQL
 - [[SQL - Definizione dei dati (DDL)]] — storia, `CREATE TABLE`, vincoli, politiche di reazione (`cascade`, `set null`…), modifiche agli schemi, indici
 - [[SQL - Interrogazioni e aggiornamenti (DML)]] — `SELECT`, `LIKE`, NULL, `distinct`, join espliciti ed esterni, `union`/`except`/`intersect`, query nidificate, `EXISTS`, query correlate, aggregati, `GROUP BY`/`HAVING`, `INSERT`/`DELETE`/`UPDATE`
+- [[SQL avanzato - Trigger, permessi, procedure e isolamento]] *(Prof. Pellegrini)* — eventi temporizzati, `case`/`coalesce`, `CREATE INDEX` (MySQL), cursori, trigger (BEFORE/AFTER, row/statement-level, old/new), SQL States, permessi (`grant`/`revoke`, least privilege, need-to-know), stored procedure con transazioni, livelli di isolamento e anomalie, snapshot isolation, write skew, `SELECT … FOR UPDATE`, prepared statement e `CallableStatement` in JDBC
 
 ## 4. Progettazione concettuale
 - [[Modello Entity-Relationship]] — sistema informativo, ciclo di vita, metodologia, modelli dei dati, entità, attributi, cardinalità, identificatori, associazioni (binarie, ricorsive, n-arie), entità deboli

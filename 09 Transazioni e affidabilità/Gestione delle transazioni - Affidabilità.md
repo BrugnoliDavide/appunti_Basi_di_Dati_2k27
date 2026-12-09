@@ -112,6 +112,7 @@ flowchart LR
 	- l'esecuzione concorrente di una collezione di transazioni deve produrre un **risultato che si potrebbe ottenere con una esecuzione sequenziale**.
 - Conseguenza: una transazione **non espone i suoi stati intermedi**;
 	- altrimenti si potrebbe generare un **"effetto domino"**.
+- Livelli di isolamento SQL (READ UNCOMMITTED … SERIALIZABLE), anomalie e snapshot isolation → [[SQL avanzato - Trigger, permessi, procedure e isolamento#8. Livelli di isolamento]].
 
 ### 2.4 Durabilità o persistenza (D)
 - Gli effetti di una transazione andata in **commit non vanno perduti** ("**durano per sempre**"), anche in presenza di guasti.

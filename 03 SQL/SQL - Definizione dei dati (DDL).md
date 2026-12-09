@@ -195,4 +195,4 @@ flowchart LR
   C --> D[esecuzione]
 ```
 
-Continua in → [[SQL - Interrogazioni e aggiornamenti (DML)]]
+Continua in → [[SQL - Interrogazioni e aggiornamenti (DML)]] · Sintassi MySQL completa di `CREATE INDEX`, trigger, permessi e procedure → [[SQL avanzato - Trigger, permessi, procedure e isolamento]]
