@@ -49,6 +49,7 @@ flowchart LR
 
 ## 9. Transazioni e affidabilità
 - [[Gestione delle transazioni - Affidabilità]] — transazioni in SQL, proprietà ACID, gestore dell'affidabilità, memoria stabile, log (dump, checkpoint), WAL e commit-precedenza, modalità immediata/differita/mista, guasti e modello fail-stop, ripresa a caldo (con esempio) e a freddo
+- [[Gestione delle transazioni - Concorrenza]] — anomalie (perdita di aggiornamento, lettura sporca, letture inconsistenti, aggiornamento/inserimento fantasma), schedule e serializzabilità, VSR e CSR, grafo dei conflitti, lock e tabella dei conflitti, 2PL e 2PL stretto, lock di predicato, livelli di isolamento SQL:1999, timestamp (anche multiversione), 2PL vs TS, lock manager
 
 ---
 

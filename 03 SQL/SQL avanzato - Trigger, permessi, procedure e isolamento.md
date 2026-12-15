@@ -358,6 +358,7 @@ Elementi da notare:
 
 > [!info] Contesto
 > L'**isolamento** (la "I" di ACID, vedi [[Gestione delle transazioni - Affidabilità#2.3 Isolamento (I)]]) può essere **rilassato** per guadagnare concorrenza: ogni livello ammette alcune anomalie.
+> Teoria del controllo di concorrenza (anomalie, VSR/CSR, 2PL stretto, lock di predicato, timestamp) e realizzazione dei livelli → [[Gestione delle transazioni - Concorrenza#11. Livelli di isolamento in pratica]].
 
 ### 8.1 READ UNCOMMITTED
 - Gli statement `SELECT` sono eseguiti in **modalità non bloccante**, ma è possibile che venga utilizzata una versione precedente di una riga: le letture possono **non essere coerenti** (**dirty read**).

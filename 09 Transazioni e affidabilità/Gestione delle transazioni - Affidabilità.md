@@ -113,6 +113,7 @@ flowchart LR
 - Conseguenza: una transazione **non espone i suoi stati intermedi**;
 	- altrimenti si potrebbe generare un **"effetto domino"**.
 - Livelli di isolamento SQL (READ UNCOMMITTED … SERIALIZABLE), anomalie e snapshot isolation → [[SQL avanzato - Trigger, permessi, procedure e isolamento#8. Livelli di isolamento]].
+- Come il DBMS garantisce l'isolamento (anomalie, serializzabilità, lock e 2PL, timestamp) → [[Gestione delle transazioni - Concorrenza]].
 
 ### 2.4 Durabilità o persistenza (D)
 - Gli effetti di una transazione andata in **commit non vanno perduti** ("**durano per sempre**"), anche in presenza di guasti.
