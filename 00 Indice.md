@@ -38,7 +38,8 @@ flowchart LR
 
 ## 6. Progetto
 - [[Esercitazione finale - Report di progetto (esempio voli)]] — esempio completo di report: analisi dei requisiti, E-R, progettazione logica (volumi, operazioni, costi), progettazione fisica (tabelle, indici, trigger, stored procedure)
-- [[Guida al progetto - passo passo]] — spiegazione di ogni sezione del report (cosa fare, come e perché) sull'esempio dei voli: conti dei volumi e dei costi, scelte di ristrutturazione, livelli di isolamento, checklist finale
+- [[Guida al progetto - passo passo]] — spiegazione di ogni sezione del report (cosa fare, come e perché) sull'esempio dei voli: conti dei volumi e dei costi, scelte di ristrutturazione, livelli di isolamento, implementazione (script SQL e client Java), checklist finale
+- [[Esempio di codice del progetto - Airport (JDBC e stored procedure)]] *(Prof. Pellegrini)* — codice d'esempio completo: schema MariaDB, stored procedure transazionali con tre livelli di isolamento (`book_seat`, `change_gate`, `issue_manifest`), letture bloccanti e ordine dei lock, `SIGNAL`/`RESIGNAL`, grant `EXECUTE`, client JDBC (connection pool, DAO, DTO, retry sui deadlock, più result set), demo concorrente ed esercizi
 
 ## 7. Progettazione logica
 - [[Progettazione logica - Ristrutturazione dello schema E-R]] — carico applicativo, tavola dei volumi e degli accessi, analisi delle ridondanze, eliminazione delle generalizzazioni (tre possibilità), partizionamento/accorpamento di entità e relationship, identificatori primari

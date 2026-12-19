@@ -1,12 +1,13 @@
 ---
 tags: [basi-di-dati, progetto, guida, metodo]
-fonte: esercitazione_finale_report.pdf (esempio "voli") + slides del corso 2k27
+fonte: esercitazione_finale_report.pdf (esempio "voli") + final-example (codice "Airport", Prof. Pellegrini) + slides del corso 2k27
 ---
 
 # Guida al progetto — cosa fare, come e perché (passo passo)
 
 > [!info] Come leggere questa nota
 > La nota [[Esercitazione finale - Report di progetto (esempio voli)]] è la **trascrizione** del report d'esempio. Qui invece ogni sezione del report è spiegata come un **procedimento**: *cosa* si consegna, *come* si ottiene e *perché* serve, usando sempre l'esempio del professore (compagnia aerea).
+> Per il **codice** (procedure transazionali, grant, client Java/JDBC) l'esempio di riferimento è [[Esempio di codice del progetto - Airport (JDBC e stored procedure)]], riassunto nella sezione 6.
 > Teoria di riferimento: [[Progettazione concettuale - Metodologia e strategie]] · [[Progettazione logica - Ristrutturazione dello schema E-R]] · [[Progettazione logica - Traduzione nel modello relazionale]] · [[Normalizzazione]] · [[Organizzazione fisica dei dati]] · [[Gestione delle transazioni - Affidabilità]] · [[00 Indice|Indice]]
 
 ```mermaid
@@ -15,6 +16,7 @@ flowchart LR
   R --> C["3. Concettuale<br/>(schema E-R)"]
   C --> L["4. Logica<br/>(volumi, costi, tabelle)"]
   L --> F["5. Fisica<br/>(SQL: tabelle, indici,<br/>trigger, procedure, utenti)"]
+  F --> J["6. Implementazione<br/>(script SQL + client JDBC)"]
 ```
 
 > [!important] L'idea di fondo
@@ -274,6 +276,56 @@ Altri costrutti da saper spiegare:
 
 ---
 
+## 6. Implementazione: script SQL e client Java
+
+Oltre al report si consegna il **codice**. Il modello è il progetto d'esempio "Airport" del Prof. Pellegrini, descritto per intero in [[Esempio di codice del progetto - Airport (JDBC e stored procedure)]]. Qui le scelte da imitare, con il perché.
+
+### 6.1 Organizzazione degli script SQL
+**Cosa**: script separati e numerati, eseguibili in ordine da un amministratore: `01_schema.sql` (database e tabelle), `02_procedures.sql` (procedure), `03_seed.sql` (dati d'esempio, rieseguibile per tornare allo stato iniziale), `04_grants.sql` (privilegi).
+
+**Perché**: chi corregge deve poter ricreare il database da zero con pochi comandi. Ricaricare le procedure le elimina e le ricrea, e **con loro spariscono i grant**: per questo i grant stanno in uno script a parte da rilanciare.
+
+### 6.2 Ogni procedura possiede la sua transazione
+**Come**: è lo stesso schema del passo 5.6, con tre accorgimenti in più:
+- `SET TRANSACTION ISOLATION LEVEL …` **senza** `SESSION`: vale solo per la transazione successiva e non resta sulla connessione, che verrà riusata dal pool;
+- il client **non** apre transazioni proprie (`autoCommit = true`), altrimenti `SET TRANSACTION` fallisce;
+- tutte le procedure bloccano le righe **nello stesso ordine** (prima la riga del volo), così non possono andare in deadlock tra loro.
+
+### 6.3 Scelta del livello di isolamento: l'esempio "Airport"
+L'esempio mostra come motivare il livello **in base al tipo di transazione**:
+
+| Procedura | Tipo | Livello | Motivo |
+|---|---|---|---|
+| `book_seat` | leggi–controlla–scrivi | REPEATABLE READ + `SELECT … FOR UPDATE` / `LOCK IN SHARE MODE` | le letture bloccanti impediscono che due prenotazioni vedano entrambe "posto libero" (perdita di aggiornamento, overbooking) e che compaiano prenotazioni fantasma |
+| `change_gate` | solo scritture (UPDATE + INSERT) | READ UNCOMMITTED | non legge nulla, quindi non può vedere dati sporchi; i lock in scrittura restano comunque |
+| `issue_manifest` | legge e poi scrive in base a ciò che ha letto | SERIALIZABLE | in REPEATABLE READ leggerebbe uno snapshot senza lock e il manifest potrebbe non contenere una prenotazione confermata in parallelo |
+
+> [!tip] Confronto con il report d'esempio
+> Nel report dei voli il controllo della capienza è un **trigger**, e la procedura di prenotazione usa SERIALIZABLE perché nel trigger non si può usare `FOR UPDATE`. Nell'esempio "Airport" il controllo è dentro la **procedura**, che può usare le letture bloccanti e restare in REPEATABLE READ. Sono due soluzioni corrette: l'importante è spiegare quale anomalia si evita.
+
+### 6.4 Errori applicativi
+**Come**: `SIGNAL SQLSTATE '45xxx' SET MESSAGE_TEXT = '…'` per ogni condizione di errore (volo pieno, volo inesistente, check-in chiuso), e un `EXIT HANDLER` con `ROLLBACK; RESIGNAL;` che fa arrivare al client il codice originale. Si possono sfruttare anche i vincoli: una violazione di chiave esterna (errore 1452) può essere trasformata in "volo inesistente" senza fare una lettura in più.
+
+**Perché**: il client distingue gli errori **dal codice**, non dal testo del messaggio, e li traduce in eccezioni specifiche.
+
+### 6.5 Utente applicativo e credenziali
+- Un utente del database con **solo `GRANT EXECUTE`** sulle procedure: le procedure (SQL SECURITY DEFINER) sono l'unica porta verso i dati (vedi passo 5.1).
+- Le credenziali stanno in un file `config/db.properties` **escluso da git**; nel repository si mette solo `db.properties.example`.
+
+### 6.6 Struttura del client Java
+| Strato | Cosa fa nell'esempio |
+|---|---|
+| config | legge il file `.properties` e costruisce il pool |
+| pool | riusa poche connessioni fisiche (semaforo, proxy che restituisce la connessione su `close()`, validazione con `isValid`) |
+| DAO | interfacce (`BookingDao`, `FlightDao`) e implementazioni JDBC con `CallableStatement`, parametri `OUT`, lettura di più result set |
+| ProcedureCaller | prende la connessione con try-with-resources, **riprova** i deadlock (errore 1213) fino a 3 volte, traduce gli SQLSTATE in eccezioni (`FlightFullException`, …) |
+| DTO | `record` Java che validano l'input nel costruttore |
+| Main | unico punto che crea le classi concrete; nella demo lancia 20 thread su 4 connessioni per mostrare che non c'è overbooking |
+
+**Perché**: separare gli strati rende il codice leggibile e permette di spiegare nel report **dove** si trova ciascuna responsabilità (transazioni nel DBMS, riprova ed errori nel client).
+
+---
+
 ## Checklist finale del report
 
 | Sezione | Deve contenere | Collegata a |
@@ -283,6 +335,7 @@ Altri costrutti da saper spiegare:
 | Concettuale | schema E-R, regole aziendali, dizionario dati | → regole → trigger/indici/CHECK |
 | Logica | volumi (con ipotesi e conti), operazioni, costi, ristrutturazione motivata, schema relazionale, normalizzazione | → tabelle, indici |
 | Fisica | utenti/privilegi, tabelle, indici motivati, trigger, eventi, viste, procedure con livello di isolamento motivato | ← codici operazione |
+| Implementazione | script SQL numerati (schema, procedure, dati, grant), utente con solo `EXECUTE`, credenziali fuori dal codice, client JDBC che chiama le procedure e gestisce errori e deadlock | ← procedure e privilegi |
 
 > [!important] Il filo rosso
 > **Ogni regola aziendale** deve trovare un'implementazione (UNIQUE, UNSIGNED, trigger, CHECK). **Ogni operazione** della tavola deve diventare una procedura con un privilegio. **Ogni ristrutturazione** deve essere giustificata da un conto. Se un pezzo non è collegato agli altri, manca qualcosa.
