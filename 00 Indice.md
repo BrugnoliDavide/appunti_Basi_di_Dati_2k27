@@ -21,6 +21,7 @@ flowchart LR
 
 ## 2. Algebra relazionale
 - [[Algebra relazionale]] — DDL/DML, selezione, proiezione, ridenominazione, operatori insiemistici, join (naturale, esterno, theta), prodotto cartesiano, esempi, doppia negazione, equivalenza, NULL, viste
+- [[Feedback 3 - Algebra relazionale]] — ripasso: cos'è e a cosa serve l'algebra relazionale, self-join con ridenominazione, quantificatori (esistenziale/universale), viste, stipendio massimo, cardinalità del join, valori nulli
 
 ## 3. SQL
 - [[SQL - Definizione dei dati (DDL)]] — storia, `CREATE TABLE`, vincoli, politiche di reazione (`cascade`, `set null`…), modifiche agli schemi, indici
@@ -31,6 +32,7 @@ flowchart LR
 - [[Modello Entity-Relationship]] — sistema informativo, ciclo di vita, metodologia, modelli dei dati, entità, attributi, cardinalità, identificatori, associazioni (binarie, ricorsive, n-arie), entità deboli
 - [[Modello ER esteso]] — IS-A, generalizzazioni/specializzazioni, esercizio, schema aziendale, dizionario dei dati, vincoli non esprimibili
 - [[Progettazione concettuale - Metodologia e strategie]] — acquisizione e analisi dei requisiti, glossario, schemi notevoli (reificazione, part-of, instance-of, storicizzazione), strategie (top-down, bottom-up, inside-out, mista), qualità dello schema, esempio completo "Società di formazione"
+- [[Feedback 4 - Progettazione concettuale]] — ripasso: obiettivo della progettazione concettuale, generalizzazione, esempio "centro benessere" (diete), design pattern (storicizzazione, evoluzione), scomposizione di una ternaria verificata sulle istanze
 
 ## 5. Organizzazione fisica (Prof. Pellegrini)
 - [[Organizzazione fisica dei dati]] — architettura DBMS, memoria, pagine e record, heap/ordinati/hash file, modello di costo, indici, B⁺-tree
@@ -51,6 +53,7 @@ flowchart LR
 ## 9. Transazioni e affidabilità
 - [[Gestione delle transazioni - Affidabilità]] — transazioni in SQL, proprietà ACID, gestore dell'affidabilità, memoria stabile, log (dump, checkpoint), WAL e commit-precedenza, modalità immediata/differita/mista, guasti e modello fail-stop, ripresa a caldo (con esempio) e a freddo
 - [[Gestione delle transazioni - Concorrenza]] — anomalie (perdita di aggiornamento, lettura sporca, letture inconsistenti, aggiornamento/inserimento fantasma), schedule e serializzabilità, VSR e CSR, grafo dei conflitti, lock e tabella dei conflitti, 2PL e 2PL stretto, lock di predicato, livelli di isolamento SQL:1999, timestamp (anche multiversione), 2PL vs TS, lock manager
+- [[Esercizi - Controllo della concorrenza]] — esercizio svolto passo per passo con 2PL stretto (stalli, uccisioni, riavvii) e con timestamp, confronto del livello di concorrenza, esercizio su schedule VSR/CSR
 
 ---
 

@@ -7,7 +7,7 @@ fonte: lect3BDalgRelaz2627.pdf (Prof. V. de Nitto Personè)
 
 > [!info] Fonte
 > Slides *"Algebra relazionale"* — Prof. Vittoria de Nitto Personè (a.a. 2026/27).
-> Prerequisiti: [[Modello relazionale]]. Collegamenti: [[SQL - Interrogazioni e aggiornamenti (DML)]] · [[00 Indice|Indice]]
+> Prerequisiti: [[Modello relazionale]]. Collegamenti: [[SQL - Interrogazioni e aggiornamenti (DML)]] · [[Feedback 3 - Algebra relazionale]] (ripasso ed esercizi) · [[00 Indice|Indice]]
 
 > [!quote] Risultati a.a. 2025/2026 (slide introduttiva)
 > Promossi **86 studenti su 175 iscritti** (meno del 50%!); **su 111 attivi → 77,5%**. (Istogramma dei voti da 18 a 30 e lode.)
@@ -195,6 +195,8 @@ $r_1 \bowtie r_2$ = (Rossi, B, Mori), (Rossi, B, Bruni), (Neri, B, Mori), (Neri,
 > Il join di $r_1$ e $r_2$ contiene un numero di ennuple compreso tra **0** e $|r_1| \times |r_2|$.
 > - Se il join coinvolge una **chiave** di $r_2$, il numero di ennuple è tra 0 e $|r_1|$.
 > - Se coinvolge una chiave di $r_2$ **e** c'è un vincolo di integrità referenziale (FK), il numero di ennuple è **pari a** $|r_1|$.
+>
+> Regole ed esempio completo (Incidenti e Auto) in [[Feedback 3 - Algebra relazionale#7. Cardinalità del join]].
 
 **Esempio senza FK** ("NO FK!"): Impiegati = (Rossi, A), (Neri, B), (Bianchi, **C**), (Verdi, B); Reparti = (A, Mori), (B, Bruni)
 → join = (Rossi, A, Mori), (Neri, B, Bruni), (Verdi, B, Bruni): Bianchi si perde perché il reparto C non esiste.

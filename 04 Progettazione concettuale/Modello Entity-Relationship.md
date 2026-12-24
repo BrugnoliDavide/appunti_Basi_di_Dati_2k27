@@ -290,7 +290,7 @@ Nello stesso schema possono coesistere *Suona* (binaria, con Anno inizio; MUSICI
 ### Trasformazione di associazioni: da n-arie a binarie
 PROGETTO(**Nome**) —(1, n)— **Lavora** —(1, n)— SEDE(**Città**), e **Lavora** —**(1, 1)**— IMPIEGATO(**Matricola**).
 
-Poiché IMPIEGATO partecipa con **(1, 1)**, la ternaria si può scomporre in binarie. Tre casi:
+Poiché IMPIEGATO partecipa con **(1, 1)**, la ternaria si può scomporre in binarie (verifica sulle istanze in [[Feedback 4 - Progettazione concettuale#7. Trasformazione di associazioni da n-arie a binarie]]). Tre casi:
 
 **CASO 1**: il progetto ha una sola sede e l'impiegato lavora su un solo progetto
 ```mermaid

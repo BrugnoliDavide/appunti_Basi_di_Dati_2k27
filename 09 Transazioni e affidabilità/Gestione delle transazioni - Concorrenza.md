@@ -7,7 +7,7 @@ fonte: lect12BDgestTransazioniConcorr2627.pdf (Prof. V. de Nitto Personè)
 
 > [!info] Fonte
 > Slides *"Gestione delle transazioni — concorrenza"* — Prof. Vittoria de Nitto Personè (a.a. 2026/27).
-> Collegamenti: [[Gestione delle transazioni - Affidabilità]] (transazioni, ACID, commit/abort, log) · [[Gestione delle transazioni - Affidabilità#2.3 Isolamento (I)]] · [[SQL avanzato - Trigger, permessi, procedure e isolamento#8. Livelli di isolamento]] (livelli di isolamento in MySQL/InnoDB, snapshot isolation) · [[Buffer Manager]] · [[Organizzazione fisica dei dati#1. Architettura di un DBMS]] · [[00 Indice|Indice]]
+> Collegamenti: [[Gestione delle transazioni - Affidabilità]] (transazioni, ACID, commit/abort, log) · [[Gestione delle transazioni - Affidabilità#2.3 Isolamento (I)]] · [[SQL avanzato - Trigger, permessi, procedure e isolamento#8. Livelli di isolamento]] (livelli di isolamento in MySQL/InnoDB, snapshot isolation) · [[Buffer Manager]] · [[Organizzazione fisica dei dati#1. Architettura di un DBMS]] · [[Esercizi - Controllo della concorrenza]] · [[00 Indice|Indice]]
 
 Argomenti della parte "Tecnologia delle basi di dati": gestione della memoria secondaria e del buffer, organizzazione fisica dei dati (indici), controllo dell'affidabilità e — in questa nota — **controllo della concorrenza**.
 

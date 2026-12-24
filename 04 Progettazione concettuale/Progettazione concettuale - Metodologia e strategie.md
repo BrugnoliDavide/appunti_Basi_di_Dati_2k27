@@ -7,7 +7,7 @@ fonte: lect7BDprogConcett2627.pdf (Prof. V. de Nitto Personè)
 
 > [!info] Fonte
 > Slides *"Progettazione concettuale"* — Prof. Vittoria de Nitto Personè (a.a. 2026/27).
-> Prerequisiti: [[Modello Entity-Relationship]] · [[Modello ER esteso]]. Prosegue in: [[Progettazione logica - Ristrutturazione dello schema E-R]]. Collegamenti: [[00 Indice|Indice]]
+> Prerequisiti: [[Modello Entity-Relationship]] · [[Modello ER esteso]]. Prosegue in: [[Progettazione logica - Ristrutturazione dello schema E-R]]. Collegamenti: [[Feedback 4 - Progettazione concettuale]] (ripasso ed esempio "centro benessere") · [[00 Indice|Indice]]
 
 > [!tip] Notazione dei diagrammi in questa nota
 > Nei diagrammi Mermaid: **rettangolo** = entità, **rombo** = associazione (relationship), **cerchio** = attributo. Le cardinalità sono etichette sulle linee.
@@ -313,8 +313,10 @@ flowchart LR
 ```
 In alternativa si **reifica** IMPIEGO come entità (identificata esternamente da PERSONA e AZIENDA + `Inizio`) specializzata in IMPIEGO CORRENTE e IMPIEGO PASSATO (quest'ultimo con `Fine`), con PERSONA —(0,1)— verso l'impiego corrente: anche qui serve una **regola di vincolo**.
 
+Altro esempio (anagrafico di un'azienda, storico e corrente): [[Feedback 4 - Progettazione concettuale#6.2 Storicizzazione di entità]].
+
 ### 7.10 Evoluzione di concetto
-Un concetto che evolve (es. un progetto che viene accettato) si modella con una **specializzazione**: PROGETTO(Codice, Nome, Obiettivo) —(1,N)— Partecip. —(1,1)— RICERCATORE(Nome, CV); PROGETTO ACCETTATO IS-A PROGETTO, con in più `Finanziamento` e `Data inizio`.
+Un concetto che evolve (es. un progetto che viene accettato) si modella con una **specializzazione**: PROGETTO(Codice, Nome, Obiettivo) —(1,N)— Partecip. —(1,1)— RICERCATORE(Nome, CV); PROGETTO ACCETTATO IS-A PROGETTO, con in più `Finanziamento` e `Data inizio`. Altro esempio (Festa / Festa svolta): [[Feedback 4 - Progettazione concettuale#6.3 Evoluzione di concetto]].
 
 ---
 
